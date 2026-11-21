@@ -1,0 +1,3 @@
+HAT-RED-S	Red beanie (small)	19.99
+HAT-RED-L	Red beanie (large)	19.99
+12345678	Gift card	25

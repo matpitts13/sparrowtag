@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sparrowtag</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="7" rx="1" /></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 11v6" /><path d="m9 14 3 3 3-3" /></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4" /><path d="m7 9 5-5 5 5" /><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <header class="bar">
+        <h1 class="brand"><img class="brand-icon" src="icon.svg" alt="" width="36" height="36" />Sparrowtag</h1>
+        <div class="bar-actions">
+          <button type="button" class="link-btn feedback-btn" popovertarget="feedback-menu">Feedback</button>
+          <div class="menu" id="feedback-menu" popover>
+            <button type="button" class="menu-item" data-feedback="bug">Report a problem</button>
+            <button type="button" class="menu-item" data-feedback="feedback">Send feedback</button>
+          </div>
+          <button type="button" class="btn" id="save" disabled title="Ctrl+S"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg>Save PDF</button>
+          <button type="button" class="btn btn-primary" id="print" disabled title="Ctrl+P"><svg class="icon" aria-hidden="true"><use href="#i-printer" /></svg>Print labels</button>
+        </div>
+      </header>
+
+      <aside class="side" aria-label="Items and settings">
+        <div class="drop is-compact" id="drop">
+          <svg class="drop-icon" aria-hidden="true"><use href="#i-upload" /></svg>
+          <p class="drop-title" id="drop-title">Add your products</p>
+          <p class="drop-sub" id="drop-sub">Drop a product list (CSV) from Shopify, Etsy, eBay or a spreadsheet, or paste rows you copied.</p>
+          <div class="drop-actions">
+            <button type="button" class="btn" id="browse" title="Ctrl+O">Import file…</button>
+            <button type="button" class="btn" id="add">Add item</button>
+          </div>
+          <input type="file" id="file" class="visually-hidden" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" tabindex="-1" aria-label="Product list file" />
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <details class="group" id="columns-box" hidden>
+          <summary class="group-title">Columns in <span id="columns-file"></span></summary>
+          <p class="hint">Sparrowtag picked the columns it recognised. Change any of them and this file's items are read again.</p>
+          <div id="fields"></div>
+        </details>
+
+        <section class="group" aria-labelledby="g-labels">
+          <h2 class="group-title" id="g-labels">Labels</h2>
+          <label class="stack"><span class="row-label">Print on</span><select id="sheet"></select></label>
+          <div class="inline" id="start-row">
+            <label>Start at label <input type="number" id="start" min="1" value="1" class="is-short" /></label>
+            <span class="hint" id="start-hint">For a partly used sheet. You can also click a spot in the preview.</span>
+          </div>
+          <label class="stack"><span class="row-label">Barcode type</span><select id="kind"></select></label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="show-name" checked /> Name</label>
+            <label class="check"><input type="checkbox" id="show-variant" checked /> Option</label>
+            <label class="check"><input type="checkbox" id="show-price" checked /> Price</label>
+            <label class="check"><input type="checkbox" id="show-digits" checked /> Number under barcode</label>
+          </div>
+          <div class="inline">
+            <label>Currency sign <input type="text" id="currency" maxlength="4" class="is-short" /></label>
+          </div>
+        </section>
+
+        <details class="group" id="align-box">
+          <summary class="group-title">Line up with the sheet</summary>
+          <p class="hint">If labels print a little off, print the alignment test on plain paper, hold it over a label sheet against the light, and move everything to match.</p>
+          <div class="inline">
+            <label>Right <input type="number" id="nudge-x" step="0.01" min="-0.5" max="0.5" value="0" /> in</label>
+            <label>Down <input type="number" id="nudge-y" step="0.01" min="-0.5" max="0.5" value="0" /> in</label>
+          </div>
+          <div><button type="button" class="btn" id="test-print">Print alignment test</button></div>
+        </details>
+
+        <section class="group" aria-labelledby="g-items">
+          <div class="list-head">
+            <h2 class="group-title" id="g-items">Items <span class="pill" id="items-pill">0</span></h2>
+            <button type="button" class="link-btn" id="clear" hidden>Clear list</button>
+          </div>
+          <p class="hint" id="items-hint">Each item has a barcode value (a SKU or a UPC), a name, an option, a price and how many labels to print.</p>
+          <ul class="list items" id="items"></ul>
+        </section>
+      </aside>
+
+      <main class="preview" id="preview" aria-label="Print preview">
+        <p class="summary" id="summary">Add products to see your labels here.</p>
+        <div class="pages" id="pages"></div>
+      </main>
+    </div>
+
+    <div class="drag-veil" id="veil" hidden><p>Drop to import your products</p></div>
+    <div class="print-root" id="print-root" aria-hidden="true"></div>
+  </body>
+</html>

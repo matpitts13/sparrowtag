@@ -1,0 +1,5 @@
+Handle,Title,Body (HTML),Option1 Name,Option1 Value,Variant SKU,Variant Price,Variant Barcode,Image Src
+blue-mug,Blue Speckled Mug,<p>Handmade</p>,Size,12 oz,MUG-BLU-12,24,036000291452,https://example.com/a.jpg
+blue-mug,,,,16 oz,MUG-BLU-16,28,4006381333931,
+blue-mug,,,,,,,,https://example.com/b.jpg
+soap,Lavender Oat Soap Bar With A Really Quite Long Product Name,,Title,Default Title,SOAP-LAV-OAT,6.5,,
