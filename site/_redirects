@@ -1,0 +1,3 @@
+# Download links go through here so Cloudflare's request analytics can count clicks.
+/download https://github.com/matpitts13/sparrowtag/releases/latest/download/Sparrowtag-Portable.exe 302
+/download/setup https://github.com/matpitts13/sparrowtag/releases/latest/download/Sparrowtag-Setup.exe 302
