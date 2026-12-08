@@ -332,3 +332,47 @@ th:last-child {
 .foot .more-tools {
   max-width: 75ch;
 }
+
+/* ---------- Lists in sections and guides ---------- */
+
+.plain {
+  display: grid;
+  gap: 12px;
+  max-width: 65ch;
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--text-2);
+}
+
+.plain strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.plain a {
+  display: inline-block;
+  padding: 10px 0;
+  text-underline-offset: 0.2em;
+}
+
+/* Equal-height step cards keep their text at the top. */
+.steps li {
+  align-content: start;
+}
+
+/* Guide pages have no hero picture: one column, a readable heading width. */
+@media (min-width: 960px) {
+  .guide .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide h1 {
+  max-width: 22ch;
+}
+
+/* Headings wrap into even lines instead of leaving one word alone. */
+h2,
+h3 {
+  text-wrap: balance;
+}
